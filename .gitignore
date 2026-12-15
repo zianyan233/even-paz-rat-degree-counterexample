@@ -1,0 +1,11 @@
+.DS_Store
+.codex-tasks/
+__pycache__/
+*.pyc
+lean/.lake/
+*.olean
+*.ilean
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/missfont.log

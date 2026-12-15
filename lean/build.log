@@ -1,0 +1,8 @@
+Acquired shared sprint Lean lock.
+Lean (version 4.37.0-rc2, arm64-apple-darwin24.6.0, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)
+$ lean -j1 -DwarningAsError=true EvenPaz.lean
+'EvenPaz.root_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPaz.recursive_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPaz.safety' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenPaz.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit: 0

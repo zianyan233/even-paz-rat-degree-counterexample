@@ -1,0 +1,21 @@
+28abcf3e560e5e00360e9997a68edad4ffb443e99cd77983d0ca1938477df9cf      1593  TARGET.md
+98a514cf5a78d4993fcb2e0dd0866a1bc4f091c9f97e07d1fdb26acaef74b143      1657  README.md
+5b312692f48ee2da403f6160bef9cdd817b67ab9521f7d7eabb3979c1458c355      2967  REVIEW.md
+d40878c947aed53b443fb951f8bf16ca2f03c1b91be9d4772c43f800a32bc06e       984  STATUS.md
+18cab771054dcd9ace9bda0722a5719fe2dfff7596ef43fad7e500a4e8414f55       651  CITATION.cff
+b4ae4b4276f8c3aa5b4324d51b527edd44aa2a3413d0aab9792e2b1002f544be      1091  LICENSE
+12b7615de23ea90ecb68e44e2e7eec6e107b86ed0a745eecc553320676dd9291       126  .gitignore
+0cc223ce615183bc58f3bea52854e667fcb2981cb359a2e261f6212df21c6755      5959  lean/EvenPaz.lean
+dd887f346b2068798cec33dc94cd7c82c7c461a4e01f57dcc353f35f8a565c24        29  lean/lean-toolchain
+d9da2df9a154d010be25c518159b6c934c4bb5a0d70f985e6e1c2a7d707f62de       275  lean/lakefile.toml
+58a62a7e0f33b5cf8d1bbd6c627f257875c40ec9ff7e0e057ec6209631d4f9b0      3552  lean/lake-manifest.json
+561ae51e185ebfd3897b647a1084022889887265dddd8ba3e088741cf4d6b9c0       600  lean/check.sh
+dc388d44ee13eacda6e7612d0753026c2e4005c04a7c3c1dd179064afeedf9a4       774  lean/with-lock.py
+043cc092c6328ecc1d2cc449bc773b96e57da53979725156063419d0be2bf41c       520  lean/build.log
+068f5dd282073ebfa7e12ebe2843a293b1edd4f2a20948183eb051f1600e4159      5477  paper/main.tex
+970615c17aaf61428d2ca207b266dd2c628cdd4b2ea43ef11874fdaeee7a06d3    145433  paper/main.pdf
+ef0a8bcfbb928472e0649a34cf4d5b588aed47c879326a3ce9cc7d29344600de       565  paper/build.sh
+827dc6bfcbc3d6220f3d9d007d16ef2b53ab30c9d60b652820f1a06b5583da65      3895  verification/check.py
+5cfa5fc801598d67821c08e0399efe0ce26f00c2d6b77f0c14cf9167d0076bd5      2118  verification/audit.py
+ac8a892133e6b36955cda66f71b469ab39f018eb2787d2461a2b34f0afa979a9       572  verify.log
+PASS: required files, standard axioms, exact replay, and path hygiene

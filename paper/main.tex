@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A three-agent counterexample to the\par
+Even--Paz RAT-degree conjecture}\par
+\medskip Lane 50 research note \quad\textbullet\quad 15 December 2026
+\end{center}
+
+\begin{abstract}
+Hartman, Segal-Halevi, and Tao (EC 2025) conjectured that deterministic
+Even--Paz cake cutting has risk-avoiding-truthfulness degree
+$\lceil n/2\rceil$. For $n=3$, a manipulator who knows just one other
+agent's report can obtain a strict gain without risking a loss.
+Our example uses normalized, strictly positive piecewise-constant
+densities and works for any fixed tie priority.
+\end{abstract}
+
+\section{Rule and counterexample}
+A safe and profitable deviation, given the reports of some agents, is a
+single alternative valuation report that never decreases the deviator's
+true utility over the remaining agents' reports and increases it at least
+once. The minimum amount of such prior information is the RAT-degree
+\cite[\S3]{rat}. Hartman, Segal-Halevi, and Tao's conjecture preceding
+Open Question 6.2 predicts degree two at $n=3$ \cite[\S6, p.~1008]{rat}.
+
+Use the deterministic Even--Paz protocol $P_1$ as printed in \cite[\S2, p.~288]{ep}.
+At a node with $s$ agents, sort their $\lfloor s/2\rfloor/s$ quantile marks
+on the current interval. Cut at the $\lfloor s/2\rfloor$-th mark and
+assign that many agents to the left interval, recursing on both sides.
+Equal marks are sorted by a fixed priority. For three agents the earliest
+one-third mark determines the left singleton; the right two then split
+at the earlier of their half-value marks on the right interval.
+
+\begin{theorem}
+For three agents, protocol $P_1$ has RAT-degree at most one.
+In particular the conjectured formula $\lceil n/2\rceil$ is false.
+\end{theorem}
+
+\begin{proof}
+Let $A$ be the deviator, $B$ the known agent, and $C$ the unknown agent.
+Use these densities on $[0,1]$ (the values at isolated breakpoints do not matter):
+\[
+\begin{array}{c|l}
+A\text{ truthful} & 1\text{ everywhere}\\
+A\text{ deviates} & 1\text{ on }[0,1/3],\quad
+  1/2\text{ on }[1/3,2/3],\quad 3/2\text{ on }[2/3,1]\\
+B & 1/2\text{ on }[0,4/5],\quad 3\text{ on }[4/5,1].
+\end{array}
+\]
+All three integrate to one. Under both reports $A$ marks $1/3$ in
+the first round, while $B$ marks $2/3$. In particular, $B$ cannot be
+the left singleton. The full root mark order, including any fixed tie
+resolution, is unchanged by the deviation.
+
+If $A$ goes left, she gets $[0,1/3]$ in both runs. Otherwise $C$ goes
+left, with mark $x\in[0,1/3]$, and $A,B$ recurse on $[x,1]$.
+The half-value marks on this interval, in the same order as in the table,
+are
+\[
+  a(x)=\frac{1+x}{2},\qquad
+  a'(x)=\frac23+\frac{x}{3},\qquad
+  b(x)=\frac56+\frac{x}{12}.
+\]
+Indeed if $F$ is a normalized cumulative value, its half-value mark $y$
+on $[x,1]$ satisfies $F(y)=(1+F(x))/2$. The three cumulative values at
+$x$ are $x,x,x/2$. The stated marks solve the three equations on the
+relevant affine branches; at the boundary $x=0$, the deviating mark lies
+exactly at the continuous breakpoint $2/3$.
+
+For the whole possible range of $x$,
+\[
+ a'(x)-a(x)=\frac{1-x}{6}\ge\frac19,\qquad
+ b(x)-a'(x)=\frac16-\frac{x}{4}\ge\frac1{12}.
+\]
+Thus $A$ goes left in the two-agent split in both runs. Her interval
+expands from $[x,a(x)]$ to $[x,a'(x)]$, giving a strict gain in true
+utility. These two root branches exhaust all reports by $C$: if $C$'s
+mark ties at $1/3$, either choice between $A$ and $C$ is already covered.
+
+For a strict-gain completion, let $C$ have density $3/2$ on $[0,1/2]$
+and $1/2$ on $[1/2,1]$. Its one-third mark is $2/9$, earlier than
+$A$'s. Then $A$'s true utility increases from $7/18$ to $14/27$, a
+gain of $7/54$. The same fixed deviation is safe for every other
+completion, so one known report suffices.
+\end{proof}
+
+\section{Scope and verification}
+The counterexample refutes the conjectured formula. It does not
+determine whether the three-agent degree is zero or one, nor the exact
+degree for general $n$ (the broader Open Question 6.2). The lower
+central cut is part of $P_1$; changing it to the upper mark in the
+two-agent node changes the mechanism and invalidates this strict-gain
+example. We do not rely on strategic behavior within an interactive
+protocol: the deviating density is fixed before any mark is seen.
+
+The Lean file checks the cumulative-value branches, unique marks,
+global safety of the payoff comparison, and an admissible strict
+completion. The independent Python replay gives a recursive execution
+using exact rational arithmetic; it checks all six fixed priorities
+on a grid of third-agent root marks and both tie resolutions. The affine
+inequalities, not the grid, give the universal safety claim.
+
+\begin{thebibliography}{9}
+\bibitem{rat}
+E. Hartman, E. Segal-Halevi, and B. Tao.
+\newblock It's Not All Black and White: Degree of Truthfulness for Risk-Avoiding Agents.
+\newblock \emph{ACM Conference on Economics and Computation}, 996--1016, 2025.
+\newblock \href{https://doi.org/10.1145/3736252.3742658}{doi:10.1145/3736252.3742658}.
+\bibitem{ep}
+S. Even and A. Paz.
+\newblock A note on cake cutting.
+\newblock \emph{Discrete Applied Mathematics} 7(3), 285--296, 1984.
+\newblock \href{https://doi.org/10.1016/0166-218X(84)90005-2}{doi:10.1016/0166-218X(84)90005-2}.
+\end{thebibliography}
+\end{document}

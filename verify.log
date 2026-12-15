@@ -1,0 +1,10 @@
+$ python3 verification/check.py
+root marks (truth, deviation, known, strict witness): 1/3 1/3 2/3 2/9
+affine interval endpoint x=0: medians=1/2,2/3,5/6; gain=1/6
+affine interval endpoint x=1/3: medians=2/3,7/9,31/36; gain=1/9
+full recursive replays: 1074, including both resolutions of the root tie
+strict completion focal bundles: [2/9,11/18] -> [2/9,20/27]
+strict completion true payoffs: 7/18 -> 14/27; gain=7/54
+variant control: upper-mark child does not have the displayed strict gain
+PASS: exact rational arithmetic; the universal result is the affine proof
+exit: 0
