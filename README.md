@@ -1,5 +1,7 @@
 # A three-agent counterexample to the Even–Paz RAT-degree conjecture
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554457.svg)](https://doi.org/10.5281/zenodo.25554457)
+
 The conjecture just before Open Question 6.2 of [Hartman, Segal-Halevi,
 and Tao, EC 2025](https://doi.org/10.1145/3736252.3742658) predicts RAT-degree
 `ceil(n/2)` for the classic Even–Paz algorithm. For the original deterministic
