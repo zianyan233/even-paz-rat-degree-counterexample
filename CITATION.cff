@@ -6,6 +6,8 @@ authors:
   - name: "Lane 50 research note"
 version: 0.1.0
 date-released: 2026-12-15
+doi: "10.5281/zenodo.25554457"
+url: "https://doi.org/10.5281/zenodo.25554457"
 license: MIT
 references:
   - type: conference-paper
